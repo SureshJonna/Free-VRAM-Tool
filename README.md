@@ -49,7 +49,8 @@ flowchart TD
 ---
 
 ## How to Use
-1. Download **`Free_VRAM_v2.0.zip`** from the **[Releases](https://github.com/SureshJonna/Free-VRAM/releases)** page and extract **`Free_VRAM_v2.exe`**.
+**No installation required** — it is a standalone `.exe` file.
+1. Download **`Free_VRAM_v2.0.zip`** from the **[Releases](https://github.com/SureshJonna/Free-VRAM-Tool/releases)** page and extract **`Free_VRAM_v2.exe`**.
 2. Double-click **`Free_VRAM_v2.exe`**.
 3. Click **Clear VRAM** next to any model/app, or click **Clear All AI VRAM**.
 
