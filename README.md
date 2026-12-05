@@ -1,4 +1,4 @@
-﻿# Free VRAM (Windows 10/11 GPU Memory Manager)
+﻿# Free VRAM Tool (Windows 10/11 GPU Memory Manager)
 
 **A clean, one-click Windows GUI tool that shows which AI models and apps are using your GPU VRAM and lets you click "Clear VRAM" next to any item—with zero typing and no Command Prompt window.**
 
@@ -37,7 +37,7 @@ When switching between local AI models or apps on a laptop/PC with limited VRAM 
 
 ```mermaid
 flowchart TD
-    A["Double-click Free_VRAM_v1.vbs"] --> B["Opens GUI Window (no CMD)"]
+    A["Double-click Free_VRAM_v2.exe"] --> B["Opens GUI Window (no CMD)"]
     B --> C["Reads GPU VRAM (nvidia-smi) + LM Studio + Ollama"]
     C --> D["Lists each model/app with Clear VRAM button"]
     D -- "LM Studio / Ollama" --> E["Unloads model cleanly (keeps app open)"]
@@ -49,8 +49,8 @@ flowchart TD
 ---
 
 ## How to Use
-1. Download **`Free_VRAM_v1.0.zip`** from the **[Releases](https://github.com/SureshJonna/Free-VRAM/releases)** page and extract **`Free_VRAM_v1.vbs`**.
-2. Double-click **`Free_VRAM_v1.vbs`**.
+1. Download **`Free_VRAM_v2.0.zip`** from the **[Releases](https://github.com/SureshJonna/Free-VRAM/releases)** page and extract **`Free_VRAM_v2.exe`**.
+2. Double-click **`Free_VRAM_v2.exe`**.
 3. Click **Clear VRAM** next to any model/app, or click **Clear All AI VRAM**.
 
 ---
