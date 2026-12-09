@@ -1,6 +1,6 @@
 ﻿# Windows GPU VRAM Monitor & Cleanup (Windows 10/11 GPU Memory Manager)
 
-**A clean, one-click Windows GUI tool that shows which AI models and apps are using your GPU VRAM and lets you click "Clear VRAM" next to any item—with zero typing and no Command Prompt window.**
+**A Windows GUI utility for inspecting GPU memory use and managing selected AI model or application processes. V1 source is available; V2 is distributed as a compiled executable.**
 
 - **Author:** Suresh Jonnalagadda
 - **Platform:** Windows 10 / Windows 11 (64-bit)
@@ -29,7 +29,7 @@ When switching between local AI models or apps on a laptop/PC with limited VRAM 
   - **LM Studio & Ollama models:** The V1 source identifies loaded models and invokes the relevant CLI unload/stop command. Its displayed model-memory values are placeholders, not measured per-model VRAM.
   - **Other GPU apps (Python, `llama-server`, browsers, etc.):** The V1 source uses a warning dialog and then force-stops the selected process. Unsaved work can be lost; the warning does not guarantee data safety.
   - **Windows system protection:** The V1 source excludes a list of selected Windows process names. This is not a complete guarantee that every critical or user-important process is protected.
-- **"Clear All AI VRAM" button:** Unloads all LM Studio and Ollama models at once, then asks before closing any other apps still holding VRAM.
+- **V1 "Clear All AI VRAM" behaviour:** The source attempts to unload detected LM Studio and Ollama models, then offers to close detected AI-related processes. The process-closing path uses force termination and can lose unsaved work. V2 behaviour has not been verified from source.
 
 ---
 
@@ -57,11 +57,12 @@ flowchart TD
 ---
 
 ## Dependencies & Alternatives
-| Dependency | Required? | What Happens If Not Installed |
+| Component | Required? | Notes |
 | :--- | :--- | :--- |
-| **Windows GPU Performance Counters (`GPUProcessMemory`) work on all Windows 10/11 GPUs (NVIDIA, AMD, Intel) with zero extra drivers. |
-| **LM Studio CLI (`lms.exe`)** | Optional | Skipped if LM Studio is not installed or not running. |
-| **Ollama CLI (`ollama`)** | Optional | Skipped if Ollama is not installed or not running. |
+| Windows GPU process-memory counters | For process-level figures | Availability depends on Windows, the GPU driver, and the exposed performance-counter provider. |
+| NVIDIA `nvidia-smi` | NVIDIA adapter summary only | Optional for the separate Windows-counter diagnostic script; availability depends on NVIDIA driver installation. |
+| LM Studio CLI (`lms.exe`) | Only for LM Studio model actions | The V1 source checks the expected per-user CLI path. |
+| Ollama CLI (`ollama`) | Only for Ollama model actions | The V1 source invokes the CLI when it is available. |
 
 
 ## Source and Diagnostics
