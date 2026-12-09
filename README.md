@@ -1,4 +1,4 @@
-﻿# Free VRAM Tool (Windows 10/11 GPU Memory Manager)
+﻿# Windows GPU VRAM Monitor & Cleanup (Windows 10/11 GPU Memory Manager)
 
 **A clean, one-click Windows GUI tool that shows which AI models and apps are using your GPU VRAM and lets you click "Clear VRAM" next to any item—with zero typing and no Command Prompt window.**
 
@@ -23,7 +23,7 @@
 ## Background & What Problem This Tool Fixes
 When switching between local AI models or apps on a laptop/PC with limited VRAM (such as 4 GB–8 GB), models often stay loaded in GPU memory even after you finish using them—causing new apps to fail with **Out of Memory (CUDA OOM)** errors or slow down dramatically.
 
-**Free VRAM** gives you a simple visual window:
+**Windows GPU VRAM Monitor & Cleanup** gives you a simple visual window:
 - **Live GPU VRAM bar:** Shows GPU name, Used MB, Total MB, and Free MB (`nvidia-smi`).
 - **One-click "Clear VRAM" per item:**
   - **LM Studio & Ollama models:** Click **Clear VRAM** to unload the model cleanly *without* closing LM Studio or Ollama.
