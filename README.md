@@ -50,8 +50,8 @@ The V2 release is distributed as a compiled executable. The repository does not 
 ## Dependencies & Alternatives
 | Component | Required? | Notes |
 | :--- | :--- | :--- |
-| Windows GPU process-memory counters | For process-level figures | Availability depends on Windows, the GPU driver, and the exposed performance-counter provider. |
-| NVIDIA `nvidia-smi` | NVIDIA adapter summary only | Optional for the separate Windows-counter diagnostic script; availability depends on NVIDIA driver installation. |
+| Windows GPU process-memory counters | Used by V1 for process-level figures | Availability depends on Windows, the GPU driver, and the exposed performance-counter provider; V2 use is unverified. |
+| NVIDIA `nvidia-smi` | Used by V1 for NVIDIA adapter summary | Availability depends on NVIDIA driver installation; V2 use is unverified. |
 | LM Studio CLI (`lms.exe`) | Only for LM Studio model actions | The V1 source checks the expected per-user CLI path. |
 | Ollama CLI (`ollama`) | Only for Ollama model actions | The V1 source invokes the CLI when it is available. |
 
