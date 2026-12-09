@@ -10,25 +10,25 @@
 ---
 
 ## Screenshot
-![Free VRAM GUI Screenshot](assets/screenshot.png)
+![Windows GPU VRAM Monitor & Cleanup screenshot](assets/screenshot.png)
 
 ---
 
 ## Who This Tool Is For
 - Windows 10/11 users running local AI tools (**LM Studio**, **Ollama**, **LiteLLM**, **AnythingLLM**, **OpenCode**, Python/PyTorch, image/video AI) who run out of GPU VRAM and want to see and clear it with one click.
-- **Not for:** macOS, Linux, or PCs without an Windows 10/11 PCs (works on NVIDIA, AMD, and Intel GPUs—even without LM Studio or Ollama).
+- **Not for:** macOS or Linux. GPU process-memory reporting depends on Windows performance-counter and driver support; NVIDIA, AMD, and Intel compatibility should be treated as hardware-dependent until tested on each GPU family.
 
 ---
 
 ## Background & What Problem This Tool Fixes
 When switching between local AI models or apps on a laptop/PC with limited VRAM (such as 4 GB–8 GB), models often stay loaded in GPU memory even after you finish using them—causing new apps to fail with **Out of Memory (CUDA OOM)** errors or slow down dramatically.
 
-**Windows GPU VRAM Monitor & Cleanup** gives you a simple visual window:
-- **Live GPU VRAM bar:** Shows GPU name, Used MB, Total MB, and Free MB (`nvidia-smi`).
+**Windows GPU VRAM Monitor & Cleanup** aims to provide a simple visual window:
+- **GPU memory summary:** Uses the available GPU reporting mechanism. On NVIDIA systems, `nvidia-smi` can report adapter-level memory; Windows GPU process counters can provide process-level dedicated-memory figures. These are different measurements and may not add up exactly.
 - **One-click "Clear VRAM" per item:**
-  - **LM Studio & Ollama models:** Click **Clear VRAM** to unload the model cleanly *without* closing LM Studio or Ollama.
-  - **Other GPU apps (Python, `llama-server`, browsers, etc.):** Marked in dark red with a **warning confirmation dialog** before closing, so you never lose unsaved work.
-  - **Windows system protection:** Core Windows desktop processes (`dwm.exe`, `explorer.exe`, etc.) are automatically hidden and protected.
+  - **LM Studio & Ollama models:** The V1 source identifies loaded models and invokes the relevant CLI unload/stop command. Its displayed model-memory values are placeholders, not measured per-model VRAM.
+  - **Other GPU apps (Python, `llama-server`, browsers, etc.):** The V1 source uses a warning dialog and then force-stops the selected process. Unsaved work can be lost; the warning does not guarantee data safety.
+  - **Windows system protection:** The V1 source excludes a list of selected Windows process names. This is not a complete guarantee that every critical or user-important process is protected.
 - **"Clear All AI VRAM" button:** Unloads all LM Studio and Ollama models at once, then asks before closing any other apps still holding VRAM.
 
 ---
@@ -62,3 +62,14 @@ flowchart TD
 | **Windows GPU Performance Counters (`GPUProcessMemory`) work on all Windows 10/11 GPUs (NVIDIA, AMD, Intel) with zero extra drivers. |
 | **LM Studio CLI (`lms.exe`)** | Optional | Skipped if LM Studio is not installed or not running. |
 | **Ollama CLI (`ollama`)** | Optional | Skipped if Ollama is not installed or not running. |
+
+
+## Source and Diagnostics
+
+- V1 source: [v1/Free_VRAM_v1.vbs](v1/Free_VRAM_v1.vbs)
+- Read-only GPU process-memory diagnostic: [scripts/Get-GpuProcessMemory.ps1](scripts/Get-GpuProcessMemory.ps1)
+- Verified findings and limitations: [docs/TECHNICAL_AUDIT.md](docs/TECHNICAL_AUDIT.md)
+
+The diagnostic script does not unload models or terminate applications. Run it from PowerShell with `./scripts/Get-GpuProcessMemory.ps1`. It reports Windows GPU process counters when the counter class is available.
+
+**Important:** V2 is currently distributed as a compiled executable in this repository. Its internal source and build process are not included, so the V2 implementation has not been independently source-audited or rebuilt here.
