@@ -35,16 +35,7 @@ When switching between local AI models or apps on a laptop/PC with limited VRAM 
 
 ## How It Works
 
-```mermaid
-flowchart TD
-    A["Double-click Free_VRAM_v2.exe"] --> B["Opens GUI Window (no CMD)"]
-    B --> C["Reads GPU VRAM (nvidia-smi) + LM Studio + Ollama"]
-    C --> D["Lists each model/app with Clear VRAM button"]
-    D -- "LM Studio / Ollama" --> E["Unloads model cleanly (keeps app open)"]
-    D -- "Other GPU App" --> F["Shows Warning -> Closes app if confirmed"]
-    E --> G["Refreshes live VRAM stats"]
-    F --> G
-```
+The V2 release is distributed as a compiled executable. The repository does not contain its matching source code, so its internal detection, memory-reporting, and cleanup implementation has not been verified. The release notes describe a standalone GUI with a loading progress bar; consult the application itself for its available controls.
 
 ---
 
@@ -68,9 +59,5 @@ flowchart TD
 ## Source and Diagnostics
 
 - V1 source: [v1/Free_VRAM_v1.vbs](v1/Free_VRAM_v1.vbs)
-- Read-only GPU process-memory diagnostic: [scripts/Get-GpuProcessMemory.ps1](scripts/Get-GpuProcessMemory.ps1)
-- Verified findings and limitations: [docs/TECHNICAL_AUDIT.md](docs/TECHNICAL_AUDIT.md)
-
-The diagnostic script does not unload models or terminate applications. Run it from PowerShell with `./scripts/Get-GpuProcessMemory.ps1`. It reports Windows GPU process counters when the counter class is available.
 
 **Important:** V2 is currently distributed as a compiled executable in this repository. Its internal source and build process are not included, so the V2 implementation has not been independently source-audited or rebuilt here.
