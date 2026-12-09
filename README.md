@@ -1,63 +1,42 @@
-﻿# Windows GPU VRAM Monitor & Cleanup (Windows 10/11 GPU Memory Manager)
+# Windows GPU VRAM Monitor & Cleanup
 
-**A Windows GUI utility for inspecting GPU memory use and managing selected AI model or application processes. V1 source is available; V2 is distributed as a compiled executable.**
+**A Windows desktop utility for monitoring GPU memory and managing memory used by AI models and applications.**
 
 - **Author:** Suresh Jonnalagadda
 - **Platform:** Windows 10 / Windows 11 (64-bit)
-- **Tested On:** Windows 11 Pro (64-bit) with **NVIDIA GeForce GTX 1650 (4 GB VRAM)** + **Windows GPU Performance Counters** + **LM Studio / Ollama**
+- **Test environment:** Windows 11 Pro (64-bit), NVIDIA GeForce GTX 1650 (4 GB VRAM), LM Studio and Ollama
 - **License:** All Rights Reserved (Personal Use Only)
 
 ---
 
 ## Screenshot
+
 ![Windows GPU VRAM Monitor & Cleanup screenshot](assets/screenshot.png)
 
 ---
 
 ## Who This Tool Is For
-- Windows 10/11 users running local AI tools (**LM Studio**, **Ollama**, **LiteLLM**, **AnythingLLM**, **OpenCode**, Python/PyTorch, image/video AI) who run out of GPU VRAM and want to see and clear it with one click.
-- **Not for:** macOS or Linux. GPU process-memory reporting depends on Windows performance-counter and driver support; NVIDIA, AMD, and Intel compatibility should be treated as hardware-dependent until tested on each GPU family.
+
+Windows users running local AI tools such as LM Studio, Ollama, Python/PyTorch, and image or video AI applications who need to inspect GPU memory use and manage processes that occupy it.
+
+GPU process-memory reporting can depend on Windows, the GPU driver, and the hardware. NVIDIA, AMD, and Intel compatibility should be considered hardware-dependent until tested on each GPU family.
 
 ---
 
-## Background & What Problem This Tool Fixes
-When switching between local AI models or apps on a laptop/PC with limited VRAM (such as 4 GB–8 GB), models often stay loaded in GPU memory even after you finish using them—causing new apps to fail with **Out of Memory (CUDA OOM)** errors or slow down dramatically.
+## Current Release
 
-**Windows GPU VRAM Monitor & Cleanup** aims to provide a simple visual window:
-- **GPU memory summary:** Uses the available GPU reporting mechanism. On NVIDIA systems, `nvidia-smi` can report adapter-level memory; Windows GPU process counters can provide process-level dedicated-memory figures. These are different measurements and may not add up exactly.
-- **One-click "Clear VRAM" per item:**
-  - **LM Studio & Ollama models:** The V1 source identifies loaded models and invokes the relevant CLI unload/stop command. Its displayed model-memory values are placeholders, not measured per-model VRAM.
-  - **Other GPU apps (Python, `llama-server`, browsers, etc.):** The V1 source uses a warning dialog and then force-stops the selected process. Unsaved work can be lost; the warning does not guarantee data safety.
-  - **Windows system protection:** The V1 source excludes a list of selected Windows process names. This is not a complete guarantee that every critical or user-important process is protected.
-- **V1 "Clear All AI VRAM" behaviour:** The source attempts to unload detected LM Studio and Ollama models, then offers to close detected AI-related processes. The process-closing path uses force termination and can lose unsaved work. V2 behaviour has not been verified from source.
+The current release is **V2.0**, distributed as a standalone Windows executable.
 
----
+- Download `Free_VRAM_v2.0.zip` from the [GitHub Releases](https://github.com/SureshJonna/Windows-GPU-VRAM-Monitor-and-Cleanup/releases) page.
+- Extract and run `Free_VRAM_v2.exe`.
+- The V2.0 release notes describe an immediately opening GUI with a loading progress bar.
 
-## How It Works
+## Important Technical Note
 
-The V2 release is distributed as a compiled executable. The repository does not contain its matching source code, so its internal detection, memory-reporting, and cleanup implementation has not been verified. The release notes describe a standalone GUI with a loading progress bar; consult the application itself for its available controls.
+The repository contains the compiled V2 executable but does not currently include its matching source project or build instructions. Therefore, the internal implementation—including GPU detection, memory measurement, model unloading, and process cleanup—has not been independently source-audited or rebuilt. Do not assume support for a particular GPU, model manager, or cleanup behaviour beyond what has been verified on your system.
 
 ---
 
-## How to Use
-**No installation required** — it is a standalone `.exe` file.
-1. Download **`Free_VRAM_v2.0.zip`** from the **[Releases](https://github.com/SureshJonna/Windows-GPU-VRAM-Monitor-and-Cleanup/releases)** page and extract **`Free_VRAM_v2.exe`**.
-2. Double-click **`Free_VRAM_v2.exe`**.
-3. Click **Clear VRAM** next to any model/app, or click **Clear All AI VRAM**.
+## Release History
 
----
-
-## Dependencies & Alternatives
-| Component | Required? | Notes |
-| :--- | :--- | :--- |
-| Windows GPU process-memory counters | Used by V1 for process-level figures | Availability depends on Windows, the GPU driver, and the exposed performance-counter provider; V2 use is unverified. |
-| NVIDIA `nvidia-smi` | Used by V1 for NVIDIA adapter summary | Availability depends on NVIDIA driver installation; V2 use is unverified. |
-| LM Studio CLI (`lms.exe`) | Only for LM Studio model actions | The V1 source checks the expected per-user CLI path. |
-| Ollama CLI (`ollama`) | Only for Ollama model actions | The V1 source invokes the CLI when it is available. |
-
-
-## Source and Diagnostics
-
-- V1 source: [v1/Free_VRAM_v1.vbs](v1/Free_VRAM_v1.vbs)
-
-**Important:** V2 is currently distributed as a compiled executable in this repository. Its internal source and build process are not included, so the V2 implementation has not been independently source-audited or rebuilt here.
+See [CHANGELOG.md](CHANGELOG.md) for the current release notes.
